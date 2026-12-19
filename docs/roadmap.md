@@ -1,0 +1,24 @@
+# Roadmap do MVP
+
+Ordem de implementação. Cada etapa vira um ou mais commits pequenos.
+Decisões de arquitetura em [arquitetura.md](arquitetura.md) e em [adr/](adr).
+
+- [ ] 1. Documentação: arquitetura, contratos de eventos, máquina de estados e ADRs iniciais.
+  *(em revisão: ADRs 0001–0005 com status "proposta")*
+- [ ] 2. Pagamentos: esqueleto Spring Boot, Flyway, entidade de lojista, health check,
+  Testcontainers, entrada no docker-compose.
+- [ ] 3. Pagamentos: cobrança com idempotência, máquina de estados e ledger de partidas
+  dobradas (zonas do desenvolvedor).
+- [ ] 4. Pagamentos: publicação de `transacao.criada` (via Transactional Outbox, se o
+  [ADR-0004](adr/0004-transactional-outbox.md) for aceito).
+- [ ] 5. Risco: esqueleto FastAPI, consumo do evento, regras (zona do desenvolvedor) e
+  publicação de `risco.avaliado`.
+- [ ] 6. Pagamentos: consumo de `risco.avaliado`, transição de estado e tempo limite do
+  [ADR-0005](adr/0005-fallback-quando-risco-nao-responde.md).
+- [ ] 7. Autenticação JWT (zona do desenvolvedor).
+- [ ] 8. Web: login, lista de transações, detalhe e fila de revisão.
+- [ ] 9. CI no GitHub Actions com testes dos três serviços.
+
+## Depois do MVP
+Machine learning para detecção de anomalias, Kafka, Redis, testes de carga e métricas,
+Kubernetes, deploy em nuvem e pagamentos reais. Nada disso entra antes do MVP estar completo.

@@ -20,8 +20,4 @@ em [docs/adr](docs/adr).
 <!-- Preencher quando o primeiro serviço estiver de pé -->
 
 ## Roadmap
-- [ ] MVP: cobranças, ledger, motor de regras, painel
-- [ ] Modelo de detecção de anomalias
-- [ ] Cache com Redis
-- [ ] Testes de carga e métricas
-- [ ] Deploy em nuvem
+Veja [docs/roadmap.md](docs/roadmap.md).

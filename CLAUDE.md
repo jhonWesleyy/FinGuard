@@ -19,7 +19,7 @@ Serviços (monorepo):
 
 Fluxo central: cobrança criada → Java grava como PENDENTE e publica
 `transacao.criada` → Python avalia e publica `risco.avaliado` → Java
-aprova, recusa ou envia para REVISAO.
+aprova, recusa ou envia para EM_REVISAO.
 
 ## Sobre mim e o objetivo desta colaboração
 
