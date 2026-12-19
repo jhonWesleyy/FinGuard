@@ -1,0 +1,29 @@
+# Infraestrutura local. Os serviços da aplicação serão adicionados
+# conforme forem criados.
+services:
+  pagamentos-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: pagamentos
+      POSTGRES_USER: pagamentos
+      POSTGRES_PASSWORD: ${PAGAMENTOS_DB_PASSWORD}
+    ports:
+      - "5432:5432"
+
+  risco-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: risco
+      POSTGRES_USER: risco
+      POSTGRES_PASSWORD: ${RISCO_DB_PASSWORD}
+    ports:
+      - "5433:5432"
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    ports:
+      - "5672:5672"
+      - "15672:15672"

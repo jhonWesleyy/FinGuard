@@ -1,0 +1,33 @@
+# Notas de estudo privadas
+estudo/
+
+# Ambiente
+.env
+*.env.local
+
+# Overrides locais dos plugins do Claude Code (ex.: claude-security-guidance.local.md)
+.claude/*.local.*
+
+# Relatórios do claude-security descrevem vulnerabilidades do código e
+# nunca podem ir para o repositório público.
+CLAUDE-SECURITY-*/
+
+# Java
+target/
+*.class
+
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.next/
+
+# IDEs e sistema
+.idea/
+.vscode/
+.DS_Store

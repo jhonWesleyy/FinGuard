@@ -1,0 +1,58 @@
+{
+  "patterns": [
+    {
+      "rule_name": "money-float-java",
+      "regex": "\\b(?:double|float|Double|Float)\\s+\\w*(?i:amount|valor|price|preco|total|saldo|balance|fee|taxa|cents|centavos)\\w*",
+      "paths": ["services/pagamentos/**/*.java"],
+      "reminder": "FinGuard: valor monetário em double/float. Armazenamento e transporte (entidade, DTO, evento, API) devem ser centavos em long. BigDecimal é permitido só em cálculo intermediário (percentual, rateio) com RoundingMode explícito, convertendo para centavos long no fim."
+    },
+    {
+      "rule_name": "money-float-python",
+      "regex": "(?i)\\b\\w*(?:amount|valor|price|preco|total|saldo|balance|fee|taxa|cents|centavos)\\w*\\s*:\\s*float\\b",
+      "paths": ["services/risco/**/*.py"],
+      "reminder": "FinGuard: valor monetário anotado como float. Use int em centavos nos modelos Pydantic e nos eventos da fila; float acumula erro de arredondamento."
+    },
+    {
+      "rule_name": "sql-concat-java",
+      "regex": "(?i)\"[^\"]*\\b(?:select|insert|update|delete|where)\\b[^\"]*\"\\s*\\+",
+      "paths": ["services/**/*.java"],
+      "reminder": "FinGuard: SQL/JPQL montado por concatenação. Use parâmetros nomeados (Spring Data/JPA) ou PreparedStatement; concatenar entrada abre SQL injection."
+    },
+    {
+      "rule_name": "sql-fstring-python",
+      "regex": "(?i)(?:\\.execute\\(\\s*f[\"']|\\bf[\"']\\s*(?:select|insert|update|delete)\\b)",
+      "paths": ["services/**/*.py"],
+      "reminder": "FinGuard: SQL em f-string. Passe os valores como parâmetros do driver (ex.: execute(sql, params)); interpolar entrada abre SQL injection."
+    },
+    {
+      "rule_name": "jwt-web-storage",
+      "substrings": ["localStorage", "sessionStorage"],
+      "paths": ["web/**"],
+      "reminder": "FinGuard: token de acesso nunca em localStorage/sessionStorage (qualquer XSS lê e exfiltra). Use cookie httpOnly, Secure e SameSite definido pelo backend."
+    },
+    {
+      "rule_name": "sensitive-log-java",
+      "regex": "(?i)\\blog(?:ger)?\\.(?:trace|debug|info|warn|error)\\([^;]*\\b(?:token|jwt|password|senha|cpf|cnpj|card|cartao|cvv)",
+      "paths": ["services/**/*.java"],
+      "reminder": "FinGuard (LGPD): possível dado sensível em log (token, senha, CPF/CNPJ, cartão). Logue só IDs internos para correlação."
+    },
+    {
+      "rule_name": "sensitive-log-python",
+      "regex": "(?i)\\b(?:logger|logging|log)\\.(?:debug|info|warning|error|exception|critical)\\([^\\n]*\\b(?:token|jwt|password|senha|cpf|cnpj|card|cartao|cvv)",
+      "paths": ["services/**/*.py"],
+      "reminder": "FinGuard (LGPD): possível dado sensível em log (token, senha, CPF/CNPJ, cartão). Logue só IDs internos para correlação."
+    },
+    {
+      "rule_name": "queue-listener-validate",
+      "substrings": ["@RabbitListener", "basic_consume(", ".consume("],
+      "paths": ["services/**"],
+      "reminder": "FinGuard: consumidor de fila. Mensagem é entrada externa: valide o payload contra um schema (campos, tipos, centavos positivos, status conhecido) antes de usar; inválida vai para DLQ sem logar conteúdo sensível."
+    },
+    {
+      "rule_name": "request-body-without-valid",
+      "regex": "@RequestBody\\s+(?!@Valid\\b|@Validated\\b)",
+      "paths": ["services/**/*.java"],
+      "reminder": "FinGuard: @RequestBody sem @Valid. Todo corpo HTTP deve passar por Bean Validation antes de chegar à regra de negócio."
+    }
+  ]
+}
