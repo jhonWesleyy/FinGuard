@@ -7,6 +7,12 @@ spring:
     url: ${PAGAMENTOS_DB_URL:jdbc:postgresql://localhost:5432/pagamentos}
     username: ${PAGAMENTOS_DB_USER:pagamentos}
     password: ${PAGAMENTOS_DB_PASSWORD}
+    hikari:
+      data-source-properties:
+        # Sem isto, o driver copia o "Detail" do PostgreSQL para a exceção, por exemplo
+        # "Key (document)=(12345678909) already exists", e o CPF acaba no log (LGPD).
+        # O nome da constraint continua na mensagem, que basta para saber o que falhou.
+        logServerErrorDetail: false
   jpa:
     # O esquema é do Flyway. O Hibernate só confere se as entidades batem com as tabelas e
     # derruba a subida se não baterem, em vez de alterar o banco em silêncio.
