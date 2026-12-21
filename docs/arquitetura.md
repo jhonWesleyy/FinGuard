@@ -3,8 +3,9 @@
 ## Visão geral
 O FinGuard tem três serviços em monorepo ([ADR-0001](adr/0001-microsservicos-em-monorepo.md)):
 
-- **pagamentos** (Java 21, Spring Boot 3): núcleo transacional. Lojistas, cobranças, ledger de
-  partidas dobradas e estados da transação. É o dono da decisão final.
+- **pagamentos** (Java 25, Spring Boot 4.2; [ADR-0006](adr/0006-java-25-spring-boot-4-2.md)):
+  núcleo transacional. Lojistas, cobranças, ledger de partidas dobradas e estados da
+  transação. É o dono da decisão final.
 - **risco** (Python, FastAPI): motor de regras. Avalia cada transação e devolve um score de
   0 a 100 com motivos legíveis. Não decide nada sozinho.
 - **web** (Next.js, TypeScript): painel do lojista e fila de revisão do analista.

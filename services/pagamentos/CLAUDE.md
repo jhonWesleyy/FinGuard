@@ -2,7 +2,7 @@
 
 Regras gerais em `/CLAUDE.md`. Aqui, só o que é específico deste serviço.
 
-- Java 21 (LTS) + Spring Boot 3, Maven.
+- Java 25 (LTS) + Spring Boot 4.2, Maven ([ADR-0006](../../docs/adr/0006-java-25-spring-boot-4-2.md)).
 - Camadas: `api` (controllers e DTOs), `domain` (regras e entidades),
   `infra` (repositórios, mensageria). O domínio não depende de Spring.
 - Persistência: Spring Data JPA + Flyway para migrações. Nunca alterar

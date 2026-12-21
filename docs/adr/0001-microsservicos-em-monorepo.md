@@ -10,8 +10,8 @@ próprio (risco) e um painel web. O projeto é de portfólio e precisa demonstra
 distribuída, mas é mantido por uma pessoa só.
 
 ## Decisão
-Três serviços independentes no mesmo repositório: `services/pagamentos` (Java 21, Spring
-Boot 3), `services/risco` (Python, FastAPI) e `web` (Next.js, TypeScript). Cada serviço tem
+Três serviços independentes no mesmo repositório: `services/pagamentos` (Java 25, Spring
+Boot 4.2), `services/risco` (Python, FastAPI) e `web` (Next.js, TypeScript). Cada serviço tem
 o próprio PostgreSQL e nenhum acessa o banco de outro. Pagamentos e risco se comunicam de
 forma assíncrona via RabbitMQ.
 
