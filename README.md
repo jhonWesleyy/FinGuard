@@ -17,7 +17,35 @@ Veja [docs/arquitetura.md](docs/arquitetura.md) e as decisões registradas
 em [docs/adr](docs/adr).
 
 ## Como rodar
-<!-- Preencher quando o primeiro serviço estiver de pé -->
+
+Pré-requisitos: Docker com Compose e, para rodar os testes, JDK 25. Com o
+[SDKMAN!](https://sdkman.io), o `.sdkmanrc` do serviço fixa a versão:
+
+```bash
+cd services/pagamentos && sdk env install && cd ../..
+```
+
+Subir o ambiente:
+
+```bash
+cp .env.example .env   # troque as senhas
+docker compose up -d --build
+```
+
+Conferir a saúde:
+
+```bash
+docker compose ps      # pagamentos e pagamentos-db como "healthy"
+curl -i http://127.0.0.1:8080/actuator/health/readiness
+```
+
+Rodar os testes do serviço de pagamentos (os de integração precisam do Docker):
+
+```bash
+cd services/pagamentos
+sdk env
+./mvnw verify
+```
 
 ## Roadmap
 Veja [docs/roadmap.md](docs/roadmap.md).

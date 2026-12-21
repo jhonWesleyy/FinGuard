@@ -1,29 +1,77 @@
-# Infraestrutura local. Os serviços da aplicação serão adicionados
-# conforme forem criados.
+# Ambiente local. Os outros serviços da aplicação entram conforme forem criados.
+#
+# Portas publicadas só em 127.0.0.1: sem isso o Docker as abre em todas as interfaces (e passa por
+# cima do firewall do host), expondo bancos e fila para a rede local.
+# ${VAR:?...}: o compose se recusa a subir sem a senha, em vez de criar o serviço com senha vazia.
 services:
+  pagamentos:
+    build: services/pagamentos
+    environment:
+      # URL fixa, não lida do .env: lá ela aponta para localhost, para rodar o serviço fora do Docker.
+      # Dentro da rede do compose, o banco é alcançado pelo nome do serviço.
+      PAGAMENTOS_DB_URL: jdbc:postgresql://pagamentos-db:5432/pagamentos
+      PAGAMENTOS_DB_USER: pagamentos
+      PAGAMENTOS_DB_PASSWORD: ${PAGAMENTOS_DB_PASSWORD:?defina no .env}
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      pagamentos-db:
+        condition: service_healthy
+    # A JVM sai com -XX:+ExitOnOutOfMemoryError (Dockerfile); esta política a sobe de novo.
+    restart: unless-stopped
+    healthcheck:
+      # A imagem eclipse-temurin (base Ubuntu) não tem curl nem wget, e instalá-los aumentaria a
+      # superfície de ataque. O check usa o /dev/tcp do bash e o timeout do coreutils, que vêm na
+      # imagem: se a base virar alpine ou distroless, este check precisa mudar.
+      # - timeout 3: uma conexão presa não trava o check.
+      # - Connection: close: o servidor fecha a conexão e o head não fica esperando mais dados.
+      # - Só " 200 " na linha de status aprova: o 503 da readiness (banco fora) reprova.
+      test:
+        - CMD
+        - timeout
+        - "3"
+        - bash
+        - -c
+        - "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /actuator/health/readiness HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && head -n1 <&3 | grep -q ' 200 '"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
   pagamentos-db:
     image: postgres:16
     environment:
       POSTGRES_DB: pagamentos
       POSTGRES_USER: pagamentos
-      POSTGRES_PASSWORD: ${PAGAMENTOS_DB_PASSWORD}
+      POSTGRES_PASSWORD: ${PAGAMENTOS_DB_PASSWORD:?defina no .env}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
+    # O pagamentos só sobe depois que o banco aceita conexões (depends_on: service_healthy).
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "pagamentos", "-d", "pagamentos"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   risco-db:
     image: postgres:16
     environment:
       POSTGRES_DB: risco
       POSTGRES_USER: risco
-      POSTGRES_PASSWORD: ${RISCO_DB_PASSWORD}
+      POSTGRES_PASSWORD: ${RISCO_DB_PASSWORD:?defina no .env}
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "risco", "-d", "risco"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   rabbitmq:
     image: rabbitmq:3-management
     environment:
-      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
-      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?defina no .env}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?defina no .env}
     ports:
-      - "5672:5672"
-      - "15672:15672"
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"

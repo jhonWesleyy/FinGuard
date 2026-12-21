@@ -1,0 +1,15 @@
+# O contexto do build é só o necessário para compilar: menos bytes enviados ao Docker e nenhum
+# segredo (.env) ou artefato local (target/) parando dentro de uma camada da imagem.
+target/
+.git
+.gitignore
+.env*
+*.env.local
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Dockerfile
+.dockerignore
+CLAUDE.md
+.sdkmanrc
