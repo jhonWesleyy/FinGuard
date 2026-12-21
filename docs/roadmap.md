@@ -8,7 +8,9 @@ Decisões de arquitetura em [arquitetura.md](arquitetura.md) e em [adr/](adr).
 - [ ] 2. Pagamentos: esqueleto Spring Boot, Flyway, entidade de lojista, health check,
   Testcontainers, entrada no docker-compose.
 - [ ] 3. Pagamentos: cobrança com idempotência, máquina de estados e ledger de partidas
-  dobradas (zonas do desenvolvedor).
+  dobradas com a taxa da plataforma (zonas do desenvolvedor). A taxa é um percentual único,
+  configurável por variável de ambiente e validado na subida (*fail fast*), como as faixas
+  de score.
 - [ ] 4. Pagamentos: publicação de `transacao.criada` (via Transactional Outbox, se o
   [ADR-0004](adr/0004-transactional-outbox.md) for aceito).
 - [ ] 5. Risco: esqueleto FastAPI, consumo do evento, regras (zona do desenvolvedor) e
@@ -21,4 +23,5 @@ Decisões de arquitetura em [arquitetura.md](arquitetura.md) e em [adr/](adr).
 
 ## Depois do MVP
 Machine learning para detecção de anomalias, Kafka, Redis, testes de carga e métricas,
-Kubernetes, deploy em nuvem e pagamentos reais. Nada disso entra antes do MVP estar completo.
+split de pagamento entre contas, Kubernetes, deploy em nuvem e pagamentos reais. Nada disso
+entra antes do MVP estar completo.

@@ -46,7 +46,7 @@ e comentários `TODO(jhon):` com dicas do caminho. Só implemente se eu
 disser explicitamente "pode implementar".
 
 - Idempotência na criação de cobranças
-- Lançamentos do ledger (partidas dobradas)
+- Lançamentos do ledger (partidas dobradas) e cálculo da taxa da plataforma
 - Máquina de estados da transação
 - Regras de risco e cálculo do score
 - Validação de tokens JWT e autorização
@@ -119,10 +119,11 @@ como se explicasse para mim mesmo daqui a três meses.
 
 ## Escopo do MVP
 
-Dentro: cadastro de lojista, cobrança com idempotência, ledger simples,
-estados da transação, motor de risco por regras, login JWT, painel com
-lista de transações e tela de revisão, CI com testes.
+Dentro: cadastro de lojista, cobrança com idempotência, ledger simples
+(incluindo a taxa da plataforma: um percentual único, sem split entre
+contas), estados da transação, motor de risco por regras, login JWT,
+painel com lista de transações e tela de revisão, CI com testes.
 
-Fora (roadmap): machine learning, Kafka, Redis, Kubernetes, deploy em
-nuvem, pagamentos reais. Não sugira adicionar esses itens antes do MVP
+Fora (roadmap): machine learning, Kafka, Redis, split de pagamento entre
+contas, Kubernetes, deploy em nuvem, pagamentos reais. Não sugira adicionar esses itens antes do MVP
 estar completo.
