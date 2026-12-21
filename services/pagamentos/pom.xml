@@ -103,10 +103,35 @@
                     </execution>
                 </executions>
             </plugin>
+            <!-- Cria a propriedade ${org.mockito:mockito-core:jar} com o caminho do jar, usada no argLine abaixo. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>properties</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- O Mockito vira agente Java na partida da JVM de teste, em vez de se anexar dinamicamente
+                 durante os testes: o JDK 21+ avisa sobre agentes dinâmicos e vai bloqueá-los por padrão
+                 (JEP 451). É o caminho que a documentação do Mockito recomenda. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>-javaagent:${org.mockito:mockito-core:jar}</argLine>
+                </configuration>
+            </plugin>
             <!-- *IT rodam no Failsafe (fase integration-test); o Surefire fica com os testes unitários, mais rápidos. -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-failsafe-plugin</artifactId>
+                <configuration>
+                    <argLine>-javaagent:${org.mockito:mockito-core:jar}</argLine>
+                </configuration>
                 <executions>
                     <execution>
                         <goals>
