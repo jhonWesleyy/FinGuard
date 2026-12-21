@@ -6,7 +6,7 @@ Plataforma de pagamentos (portfólio) em monorepo:
 - `web`: Next.js + TypeScript. Painel do lojista e revisão manual.
 
 Fluxo: cobrança criada → PENDENTE → `transacao.criada` → score de risco → `risco.avaliado` →
-APROVADA, RECUSADA ou REVISAO. Mensagens da fila são entrada externa, não dado confiável.
+APROVADA, RECUSADA ou EM_REVISAO. Mensagens da fila são entrada externa, não dado confiável.
 
 ## Valores monetários
 - Armazenamento e transporte (colunas do banco, entidades, DTOs, payloads da fila, JSON da API)
