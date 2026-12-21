@@ -1,0 +1,2 @@
+# Rode `sdk env` nesta pasta para usar o JDK exigido pelo maven-enforcer-plugin (ADR-0006).
+java=25.0.5.1+2-tem

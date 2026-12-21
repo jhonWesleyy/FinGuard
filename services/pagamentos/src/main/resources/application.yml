@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: payments
+  datasource:
+    # URL e usuário têm padrão local (não são segredo). A senha não tem padrão: sem a variável,
+    # o serviço falha na subida em vez de tentar uma senha conhecida.
+    url: ${PAGAMENTOS_DB_URL:jdbc:postgresql://localhost:5432/pagamentos}
+    username: ${PAGAMENTOS_DB_USER:pagamentos}
+    password: ${PAGAMENTOS_DB_PASSWORD}
+  jpa:
+    # O esquema é do Flyway. O Hibernate só confere se as entidades batem com as tabelas e
+    # derruba a subida se não baterem, em vez de alterar o banco em silêncio.
+    hibernate:
+      ddl-auto: validate
+    # Sem open-in-view, a sessão do banco não fica aberta durante a renderização da resposta:
+    # evita consultas lazy escondidas no controller e conexões presas por requisição.
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          # Instant gravado e lido em UTC, independentemente do fuso da JVM ou do contêiner.
+          time_zone: UTC
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Só o health: env, configprops, heapdump etc. expõem configuração e memória do processo.
+        include: health
+  endpoint:
+    health:
+      # Sem detalhes para quem chama: não revela versão do banco, discos nem nomes de componentes.
+      show-details: never
+      # Fora do Kubernetes, /actuator/health/liveness e /readiness dão 404 sem esta linha.
+      probes:
+        enabled: true
+      group:
+        # Readiness inclui o banco: sem banco, o serviço não deve receber tráfego.
+        readiness:
+          include: readinessState,db
+        # Liveness não inclui o banco: uma queda do banco não deve reiniciar o processo, que
+        # está saudável e volta a funcionar sozinho quando o banco voltar.
+        liveness:
+          include: livenessState
