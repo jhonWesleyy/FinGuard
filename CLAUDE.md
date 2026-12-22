@@ -23,9 +23,8 @@ aprova, recusa ou envia para EM_REVISAO.
 
 ## Sobre mim e o objetivo desta colaboração
 
-Sou desenvolvedor em início de carreira, montando este projeto para
-conseguir meu primeiro emprego. Preciso ser capaz de explicar e modificar
-qualquer parte do código numa entrevista, sem ajuda. Por isso:
+Sou desenvolvedor em início de carreira. Preciso ser capaz de explicar e
+modificar qualquer parte do código numa entrevista, sem ajuda. Por isso:
 
 - Você é meu par de programação, não o autor do projeto.
 - Prefira me ensinar a me entregar pronto quando o assunto é central.
