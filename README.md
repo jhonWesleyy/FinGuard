@@ -56,3 +56,8 @@ sdk env
 
 ## Roadmap
 Veja [docs/roadmap.md](docs/roadmap.md).
+
+## Licença
+Copyright (c) 2026 Jhonatta Wesley. Todos os direitos reservados. O código está
+público para consulta e pode ser executado localmente para fins de avaliação;
+veja [LICENSE](LICENSE).
