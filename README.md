@@ -32,6 +32,13 @@ cp .env.example .env   # troque as senhas
 docker compose up -d --build
 ```
 
+Parar o ambiente:
+
+```bash
+docker compose down      # preserva os dados dos bancos (volumes nomeados)
+docker compose down -v   # apaga também os dados dos bancos
+```
+
 Conferir a saúde:
 
 ```bash

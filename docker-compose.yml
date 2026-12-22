@@ -46,6 +46,8 @@ services:
       POSTGRES_PASSWORD: ${PAGAMENTOS_DB_PASSWORD:?defina no .env}
     ports:
       - "127.0.0.1:5432:5432"
+    volumes:
+      - pagamentos-db-data:/var/lib/postgresql/data
     # O pagamentos só sobe depois que o banco aceita conexões (depends_on: service_healthy).
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "pagamentos", "-d", "pagamentos"]
@@ -61,12 +63,17 @@ services:
       POSTGRES_PASSWORD: ${RISCO_DB_PASSWORD:?defina no .env}
     ports:
       - "127.0.0.1:5433:5432"
+    volumes:
+      - risco-db-data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "risco", "-d", "risco"]
       interval: 5s
       timeout: 3s
       retries: 10
 
+  # Sem volume por enquanto: nada usa a fila antes da etapa 4. O RabbitMQ guarda os dados numa pasta
+  # com o nome do nó (rabbit@<hostname>), e o hostname muda a cada contêiner recriado. Persistir exige
+  # fixar o hostname junto com o volume; fica para a etapa 4, com a troca para a 4.x.
   rabbitmq:
     image: rabbitmq:3-management
     environment:
@@ -75,3 +82,11 @@ services:
     ports:
       - "127.0.0.1:5672:5672"
       - "127.0.0.1:15672:15672"
+
+# Volumes nomeados: a imagem do Postgres declara /var/lib/postgresql/data como volume, e sem um nome o
+# Docker cria um volume anônimo por contêiner. O `down` remove o contêiner, o próximo `up` cria outro com
+# um volume anônimo novo (vazio), e os dados antigos ficam num volume órfão. Com nome, o `up` reusa o
+# mesmo volume; só `docker compose down -v` o apaga.
+volumes:
+  pagamentos-db-data:
+  risco-db-data:
