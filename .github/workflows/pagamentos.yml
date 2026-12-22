@@ -1,0 +1,50 @@
+# CI mínima do serviço de pagamentos: compila e roda os testes unitários e de integração.
+# A etapa 9 do roadmap estende a CI para risco e web.
+name: pagamentos
+
+# push só na main; nas outras branches o pull_request já roda os testes, sem execução em dobro.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "services/pagamentos/**"
+      - ".github/workflows/pagamentos.yml"
+  pull_request:
+    paths:
+      - "services/pagamentos/**"
+      - ".github/workflows/pagamentos.yml"
+
+# O GITHUB_TOKEN só lê o repositório: um passo comprometido (ex.: uma dependência maliciosa
+# rodando nos testes) não consegue escrever no repositório, abrir releases ou mexer em PRs.
+permissions:
+  contents: read
+
+# Um push novo na mesma branch cancela a execução anterior, que já ficou desatualizada.
+concurrency:
+  group: pagamentos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: services/pagamentos
+    steps:
+      # Actions fixadas pelo SHA do commit, não pela tag: uma tag pode ser movida para outro código
+      # (ataque de cadeia de suprimentos); o SHA não. A tag no comentário diz qual versão é.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Não deixa o token gravado no .git/config, ao alcance dos passos seguintes.
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      # O runner já tem Docker, que o Testcontainers usa para subir o PostgreSQL dos testes de integração.
+      - name: Testes
+        run: ./mvnw -B -ntp verify
