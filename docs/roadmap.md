@@ -5,7 +5,7 @@ Decisões de arquitetura em [arquitetura.md](arquitetura.md) e em [adr/](adr).
 
 - [ ] 1. Documentação: arquitetura, contratos de eventos, máquina de estados e ADRs iniciais.
   *(em revisão: ADRs 0001–0005 com status "proposta")*
-- [ ] 2. Pagamentos: esqueleto Spring Boot, Flyway, entidade de lojista, health check,
+- [x] 2. Pagamentos: esqueleto Spring Boot, Flyway, entidade de lojista, health check,
   Testcontainers, entrada no docker-compose e CI de pagamentos no GitHub Actions.
 - [ ] 2b. Pagamentos: endpoint de cadastro de lojista (DTO validado e dígito verificador de
   CPF e CNPJ, inclusive o alfanumérico).
